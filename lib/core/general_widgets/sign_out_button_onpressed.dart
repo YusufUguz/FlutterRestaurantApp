@@ -1,0 +1,14 @@
+import 'package:flutter/material.dart';
+import 'package:restaurant_app/core/general_widgets/right_to_left_animation.dart';
+import 'package:restaurant_app/core/general_widgets/secure_storage_manager.dart';
+import 'package:restaurant_app/features/login/view/login_view.dart';
+
+void signOutButtonOnPressed(BuildContext context) async {
+  await SecureStorageManager().clearToken();
+  await SecureStorageManager().clearCacheUser();
+  await SecureStorageManager().clearUserID();
+  if (context.mounted) {
+    Navigator.pop(context);
+    Navigator.push(context, RightToLeftAnimation.createRoute(const LoginView()));
+  }
+}
